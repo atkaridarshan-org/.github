@@ -11,6 +11,7 @@ This folder holds decisions that span the platform. Decisions that affect a sing
 | [0003](0003-one-eks-cluster-in-the-research-account.md) | One EKS cluster in the research AWS account | accepted |
 | [0004](0004-gateway-api-on-the-aws-load-balancer-controller.md) | Gateway API on the AWS Load Balancer Controller for ingress | accepted |
 | [0005](0005-aws-secrets-manager-for-secrets.md) | AWS Secrets Manager for secrets | accepted |
+| [0006](0006-environment-promotion.md) | Environment promotion: dev follows main, staging and prod run pinned releases | accepted |
 
 ## Writing one
 
