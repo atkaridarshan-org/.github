@@ -1,0 +1,12 @@
+apiVersion: backstage.io/v1alpha1
+kind: System
+metadata:
+  name: platform
+  title: Platform
+  description: The shared cluster, delivery pipeline and developer portal that every project uses
+  annotations:
+    github.com/project-slug: atkaridarshan-org/.github
+    backstage.io/techdocs-ref: dir:.
+spec:
+  type: platform
+  owner: platform-team
