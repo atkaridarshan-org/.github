@@ -5,7 +5,7 @@
 
 ## Context
 
-The blueprint exposed the app through Istio, then the Gateway API. On EKS, north-south traffic needs an AWS load balancer in any case. The AWS Load Balancer Controller already works in the research account with IRSA and the permissions boundary, and its Gateway API support reached general availability in March 2026: HTTPRoute and GRPCRoute become an ALB, TCPRoute and UDPRoute an NLB.
+The blueprint exposed the app through Istio, then the Gateway API. On EKS, north-south traffic needs an AWS load balancer in any case. The AWS Load Balancer Controller is the standard way to create one, and its Gateway API support reached general availability in March 2026: HTTPRoute and GRPCRoute become an ALB, TCPRoute and UDPRoute an NLB.
 
 Options considered:
 
@@ -19,11 +19,13 @@ AWS Load Balancer Controller in Gateway API mode.
 
 - The platform owns one shared `Gateway` (one ALB) in a platform namespace.
 - Application teams attach `HTTPRoute`s from their own namespaces; the Gateway's `allowedRoutes` decides which namespaces may attach.
-- Domain and TLS are out of scope for now. The app is reached over HTTP through the ALB's DNS name.
+- Every app gets a hostname under one platform domain (`<app>.<domain>`). A single wildcard certificate from AWS Certificate Manager, attached to the shared Gateway, covers them all.
+- ExternalDNS creates the Route 53 records from the routes, and may only change names under the platform domain.
 
 ## Consequences
 
-- One ALB is shared by all environments, which keeps cost down. Environments are separated by path or hostname on the routes.
+- One ALB is shared by all environments, which keeps cost down. Environments are separated by hostname.
 - No service-to-service mTLS for now. If it is needed, Istio ambient can be added later without changing the HTTPRoutes.
 - The controller creates AWS resources outside Terraform, so teardown must delete the Gateway first and wait for the ALB and its security groups to go.
-- Adding TLS later needs a hosted zone or certificate setup that fits the account; that will be its own ADR.
+- TLS ends at the load balancer; traffic from there to the pods is plain HTTP inside the VPC.
+- The wildcard covers one level, so names are `bookstore-dev.<domain>`, not `dev.bookstore.<domain>`.

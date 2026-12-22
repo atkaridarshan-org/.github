@@ -18,7 +18,7 @@ One GitHub organization holding projects and a shared platform. Each project (Bo
 | `platform-gitops` | private | platform-team; bookstore-team co-owns `apps/bookstore/` |
 | `infra-live` | private | platform-team |
 
-Source code is separate from deployment configuration (GitOps). A release of an app is an image tag; whether and where that tag runs is decided in `platform-gitops`. The two private repos hold account-specific details (role ARNs, account IDs).
+Source code is separate from deployment configuration (GitOps). A release of an app is an image tag; whether and where that tag runs is decided in `platform-gitops`. The two private repos describe the running infrastructure (role ARNs, hostnames).
 
 GitHub teams are the single source of truth for ownership:
 

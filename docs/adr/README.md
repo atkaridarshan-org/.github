@@ -8,9 +8,9 @@ This folder holds decisions that span the platform. Decisions that affect a sing
 |---|---|---|
 | [0001](0001-backstage-as-the-developer-portal.md) | Backstage as the developer portal | accepted |
 | [0002](0002-repository-topology-and-ownership.md) | Repository topology and ownership | accepted |
-| [0003](0003-one-eks-cluster-in-the-research-account.md) | One EKS cluster in the research AWS account | accepted |
+| [0003](0003-one-eks-cluster.md) | One EKS cluster, with environments as namespaces | accepted |
 | [0004](0004-gateway-api-on-the-aws-load-balancer-controller.md) | Gateway API on the AWS Load Balancer Controller for ingress | accepted |
-| [0005](0005-aws-secrets-manager-for-secrets.md) | AWS Secrets Manager for secrets | accepted |
+| [0005](0005-secrets.md) | Secrets are created by hand now, and move to a secret manager later | accepted |
 | [0006](0006-environment-promotion.md) | Environment promotion: dev follows main, staging and prod run pinned releases | accepted |
 
 ## Writing one
