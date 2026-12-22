@@ -24,8 +24,8 @@ GitHub teams are the single source of truth for ownership:
 
 - GitHub: team repo permissions and CODEOWNERS. The org default permission is read, only owners create repos, and `GITHUB_TOKEN` is read-only unless a workflow asks for more.
 - Backstage: groups are ingested from the GitHub teams, and every catalog entity's owner is a team.
-- Argo CD: one AppProject per team, restricted to the team's namespaces.
-- Kubernetes: namespace-scoped RBAC per team.
+- Argo CD: one AppProject per project, restricted to the project's namespaces.
+- Kubernetes: one namespace per project and environment. Teams have no `kubectl` access; if they need it, it is granted per team, for its own namespaces only.
 
 `main` is protected in every public repo by a ruleset: changes go through pull requests, with no force pushes or deletion. While the org has a single member, no approving review is required (GitHub does not allow approving your own PR). Once a second person joins, require one approval and code-owner review. Rulesets on private repos need a paid plan, so `platform-gitops` and `infra-live` follow the PR-only rule by convention.
 

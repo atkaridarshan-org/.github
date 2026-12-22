@@ -8,7 +8,7 @@ Projects and the shared platform they run on. Each project owns its own reposito
 |---|---|---|
 | **Bookstore**: a web shop for managing a book catalog | [bookstore-frontend](https://github.com/atkaridarshan-org/bookstore-frontend), [bookstore-backend](https://github.com/atkaridarshan-org/bookstore-backend) | `bookstore-team` |
 
-Project repositories are named `<project>-<component>`. A new project gets its repositories, team and deployment from the golden-path templates in `software-templates`.
+Project repositories are named `<project>-<component>`. `platform-team` sets up a new project once; its services then come from the golden-path templates in `software-templates`.
 
 ## How a change reaches production
 
@@ -56,10 +56,12 @@ Owned by `platform-team` and shared by every project.
 | `platform-team` | Shared CI, the chart, GitOps, infrastructure and the portal |
 | `<project>-team` (e.g. `bookstore-team`) | The project's repositories and its deployment values in `platform-gitops` |
 
-The GitHub teams are the single source of truth for ownership. CODEOWNERS, Backstage ownership, Argo CD projects and Kubernetes namespace access are all derived from them. See [ADR 0002](https://github.com/atkaridarshan-org/.github/blob/main/docs/adr/0002-repository-topology-and-ownership.md).
+The GitHub teams are the single source of truth for ownership. CODEOWNERS and ownership in Backstage use them directly, and each project has its own Argo CD project and namespaces, named after it. See [ADR 0002](https://github.com/atkaridarshan-org/.github/blob/main/docs/adr/0002-repository-topology-and-ownership.md).
 
 ## Documentation
 
+- New here? Read [Start here](https://github.com/atkaridarshan-org/.github/blob/main/docs/start-here.md).
+- Organization settings, and adding or removing people: [docs/organization.md](https://github.com/atkaridarshan-org/.github/blob/main/docs/organization.md).
 - Each repo's README explains what it holds, why it is built that way and how to use it.
 - Decisions that affect one repo are recorded in that repo's `docs/adr/`.
 - How services write logs is described in [docs/logging.md](https://github.com/atkaridarshan-org/.github/blob/main/docs/logging.md).

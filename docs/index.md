@@ -13,5 +13,7 @@ The shared platform that every project in `atkaridarshan-org` runs on. Owned by 
 
 How a change travels from a merge to production is shown on the [organization page](https://github.com/atkaridarshan-org#how-a-change-reaches-production).
 
+- [Start here](start-here.md): for someone new to the organization
+- [Organization](organization.md): settings, teams, and adding or removing people
 - [Logging](logging.md): how services write logs
 - [Architecture decision records](adr/README.md): decisions that span the platform
