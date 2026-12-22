@@ -6,7 +6,7 @@ Projects and the shared platform they run on. Each project owns its own reposito
 
 | Project | Repositories | Team |
 |---|---|---|
-| **Bookstore**: a web shop for managing a book catalog | [bookstore-frontend](https://github.com/atkaridarshan-org/bookstore-frontend), [bookstore-backend](https://github.com/atkaridarshan-org/bookstore-backend), [bookstore-orders](https://github.com/atkaridarshan-org/bookstore-orders) | `bookstore-team` |
+| **Bookstore**: a web shop for managing a book catalog | [bookstore-frontend](https://github.com/atkaridarshan-org/bookstore-frontend), [bookstore-backend](https://github.com/atkaridarshan-org/bookstore-backend) | `bookstore-team` |
 
 Project repositories are named `<project>-<component>`. A new project gets its repositories, team and deployment from the golden-path templates in `software-templates`.
 
