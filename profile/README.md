@@ -58,4 +58,5 @@ The GitHub teams are the single source of truth for ownership. CODEOWNERS, Backs
 
 - Each repo's README explains what it holds, why it is built that way and how to use it.
 - Decisions that affect one repo are recorded in that repo's `docs/adr/`.
+- How services write logs is described in [docs/logging.md](https://github.com/atkaridarshan-org/.github/blob/main/docs/logging.md).
 - Platform-wide decisions are in [docs/adr](https://github.com/atkaridarshan-org/.github/tree/main/docs/adr).
