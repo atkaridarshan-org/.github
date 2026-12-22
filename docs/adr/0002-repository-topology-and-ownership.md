@@ -14,7 +14,7 @@ One GitHub organization holding projects and a shared platform. Each project (Bo
 | Repo | Visibility | Owner |
 |---|---|---|
 | `bookstore-frontend`, `bookstore-backend` | public | bookstore-team |
-| `ci-workflows`, `helm-charts`, `backstage`, `software-templates`, `.github` | public | platform-team |
+| `ci-workflows`, `helm-charts`, `terraform-aws-platform`, `backstage`, `software-templates`, `.github` | public | platform-team |
 | `platform-gitops` | private | platform-team; bookstore-team co-owns `apps/bookstore/` |
 | `infra-live` | private | platform-team |
 
@@ -32,5 +32,5 @@ GitHub teams are the single source of truth for ownership:
 ## Consequences
 
 - A change that spans repos (for example a new chart value used by an app) needs ordered PRs: chart release first, then the values change.
-- Shared CI and the chart are versioned products with their own releases.
+- Shared CI, the chart and the Terraform modules are versioned products with their own releases.
 - The blueprint repo stays as the reference and is not modified by this work.
