@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 300" role="img" aria-labelledby="t">
+  <title id="t">atkaridarshan-org: projects, and the shared platform they run on</title>
+  <style>
+    /* The light and dark files differ only in the next line */
+    :root{--bg:#141a29;--edge:#2c3650;--ink:#f4f6fb;--mut:#9aa6bd;--dev:#a4d63a;--stg:#d65fc1;--prod:#27c3e3;--stop:#141a29}
+    .tracks path{fill:none;stroke-width:8}
+    .dev{stroke:var(--dev)} .stg{stroke:var(--stg)} .prod{stroke:var(--prod)}
+    .train{stroke:var(--ink);stroke-linecap:round;stroke-dasharray:4 96;stroke-dashoffset:-20}
+    .t1{stroke-dashoffset:-38} .t2{stroke-dashoffset:-9}
+    .stops rect{fill:var(--stop);stroke:var(--ink);stroke-width:4}
+    .name path{fill:none;stroke:var(--ink);stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
+    .tag{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif;font-size:23px;fill:var(--mut)}
+    @media (prefers-reduced-motion:no-preference){
+      .name path{stroke-dasharray:1 1;animation:draw .9s calc(var(--i)*60ms) ease-out backwards}
+      .train{animation:run 11s linear infinite}
+      .t1{animation-duration:15s} .t2{animation-duration:8s}
+    }
+    @keyframes draw{from{stroke-dashoffset:1;opacity:0}20%{opacity:1}}
+    @keyframes run{from{stroke-dashoffset:4}to{stroke-dashoffset:-96}}
+  </style>
+  <clipPath id="c"><rect width="880" height="300" rx="16"/></clipPath>
+  <g clip-path="url(#c)">
+  <rect width="880" height="300" fill="var(--bg)"/>
+  <g class="tracks">
+    <path class="dev" d="M-90 240H746A94 94 0 0 0 746 52H-90"/>
+    <path class="stg" d="M-90 253H746A107 107 0 0 0 746 39H-90"/>
+    <path class="prod" d="M-90 266H746A120 120 0 0 0 746 26H-90"/>
+    <path class="train t0" pathLength="100" d="M-90 240H746A94 94 0 0 0 746 52H-90"/>
+    <path class="train t1" pathLength="100" d="M-90 253H746A107 107 0 0 0 746 39H-90"/>
+    <path class="train t2" pathLength="100" d="M-90 266H746A120 120 0 0 0 746 26H-90"/>
+  </g>
+  <g class="stops">
+    <rect x="141" y="231" width="18" height="44" rx="9"/>
+    <rect x="321" y="231" width="18" height="44" rx="9"/>
+    <rect x="501" y="231" width="18" height="44" rx="9"/>
+    <rect x="681" y="231" width="18" height="44" rx="9"/>
+  </g>
+  <g class="name">
+    <path style="--i:0" pathLength="1" transform="translate(50 164)" d="M34 -17A17 17 0 1 0 0 -17A17 17 0 1 0 34 -17M34 -34V0"/>
+    <path style="--i:1" pathLength="1" transform="translate(103 164)" d="M7 -50V-11A11 11 0 0 0 18 0H20M0 -34H20"/>
+    <path style="--i:2" pathLength="1" transform="translate(142 164)" d="M0 -58V0M25 -34L0 -12M10 -20L27 0"/>
+    <path style="--i:3" pathLength="1" transform="translate(188 164)" d="M34 -17A17 17 0 1 0 0 -17A17 17 0 1 0 34 -17M34 -34V0"/>
+    <path style="--i:4" pathLength="1" transform="translate(241 164)" d="M0 -34V0M0 -17A17 17 0 0 1 18 -34"/>
+    <path style="--i:5" pathLength="1" transform="translate(278 164)" d="M0 -34V0M0 -51V-50.9"/>
+    <path style="--i:6" pathLength="1" transform="translate(297 164)" d="M34 -17A17 17 0 1 0 0 -17A17 17 0 1 0 34 -17M34 -58V0"/>
+    <path style="--i:7" pathLength="1" transform="translate(350 164)" d="M34 -17A17 17 0 1 0 0 -17A17 17 0 1 0 34 -17M34 -34V0"/>
+    <path style="--i:8" pathLength="1" transform="translate(403 164)" d="M0 -34V0M0 -17A17 17 0 0 1 18 -34"/>
+    <path style="--i:9" pathLength="1" transform="translate(440 164)" d="M23 -29C20 -33 16 -34 12 -34C6 -34 2 -31 2 -26C2 -14 24 -21 24 -9C24 -3 19 0 12 0C7 0 3 -2 0 -6"/>
+    <path style="--i:10" pathLength="1" transform="translate(483 164)" d="M0 -58V0M0 -19A15 15 0 0 1 30 -19V0"/>
+    <path style="--i:11" pathLength="1" transform="translate(532 164)" d="M34 -17A17 17 0 1 0 0 -17A17 17 0 1 0 34 -17M34 -34V0"/>
+    <path style="--i:12" pathLength="1" transform="translate(585 164)" d="M0 -34V0M0 -19A15 15 0 0 1 30 -19V0"/>
+    <path style="--i:13" pathLength="1" transform="translate(634 164)" d="M0 -17H18"/>
+    <path style="--i:14" pathLength="1" transform="translate(671 164)" d="M34 -17A17 17 0 1 0 0 -17A17 17 0 1 0 34 -17"/>
+    <path style="--i:15" pathLength="1" transform="translate(724 164)" d="M0 -34V0M0 -17A17 17 0 0 1 18 -34"/>
+    <path style="--i:16" pathLength="1" transform="translate(761 164)" d="M34 -17A17 17 0 1 0 0 -17A17 17 0 1 0 34 -17M34 -34V3A17 17 0 0 1 4 13"/>
+  </g>
+  <text class="tag" x="46" y="208">Projects, and the shared platform they run on</text>
+  </g>
+</svg>

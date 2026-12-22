@@ -1,60 +1,75 @@
-# atkaridarshan-org
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/banner-dark.svg">
+  <img src="images/banner-light.svg" alt="atkaridarshan-org: projects, and the shared platform they run on" width="100%">
+</picture>
 
-Projects and the shared platform they run on. Each project owns its own repositories; the platform team provides what every project uses: CI that builds, scans and signs images, a deployment chart, GitOps delivery to EKS, and a Backstage developer portal.
+Each project owns its repositories. The platform team provides what every project uses: CI that builds, scans and signs images, a deployment chart, GitOps delivery to Amazon EKS, and a Backstage developer portal.
 
-## Projects
-
-| Project | Repositories | Team |
-|---|---|---|
-| **Bookstore**: a web shop for managing a book catalog | [bookstore-frontend](https://github.com/atkaridarshan-org/bookstore-frontend), [bookstore-backend](https://github.com/atkaridarshan-org/bookstore-backend) | `bookstore-team` |
-
-Project repositories are named `<project>-<component>`. `platform-team` sets up a new project once; its services then come from the golden-path templates in `software-templates`.
+**[Start here](https://github.com/atkaridarshan-org/.github/blob/main/docs/start-here.md)** · [Contributing](https://github.com/atkaridarshan-org/.github/blob/main/CONTRIBUTING.md) · [Decision records](https://github.com/atkaridarshan-org/.github/tree/main/docs/adr)
 
 ## How a change reaches production
 
-```mermaid
-flowchart LR
-  dev[Developer] -->|merge to main / tag vX.Y.Z| app[service repo]
-  app -->|calls| ci[ci-workflows]
-  ci -->|signed image + SBOM| ecr[(Amazon ECR)]
-  ecr -->|new tag| kargo[Kargo]
-  kargo -->|commit or PR: bump values| gitops[platform-gitops]
-  gitops -->|sync| argocd[Argo CD]
-  argocd --> eks[(EKS: dev, staging, prod)]
-  kyverno[Kyverno] -.->|admits only images signed by ci-workflows| eks
-  backstage[Backstage] -.->|reads| app & gitops & argocd & eks
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/journey-dark.svg">
+  <img src="images/journey-light.svg" align="right" width="400" alt="Map with two lines. Both run through CI, Amazon ECR and Kargo. The line that starts with a merge to main ends in dev. The line that starts with a version tag goes to staging, stops at a pull request, and ends in prod.">
+</picture>
 
-1. A developer merges a PR to `main` in a service repo. The service's CI calls the shared workflows in `ci-workflows`, which build, scan, describe (SBOM) and sign the image and push it to Amazon ECR as `main-<short sha>`. The dev environment follows these builds automatically.
-2. To release, the team pushes a `vX.Y.Z` tag, which publishes a signed `X.Y.Z` image.
-3. Kargo promotes releases through `platform-gitops`: to staging, then to prod through a reviewed promotion PR. Staging and prod only ever run `X.Y.Z` images, and prod runs the exact digest that staging ran.
-4. Argo CD syncs the merged change to the cluster. Kyverno rejects any image not signed by the platform pipeline.
-5. Backstage shows each service, its owner, docs, CI runs, Argo CD status and pods in one place.
+A merge goes to dev. A version tag goes to staging, and to prod once a person agrees.
 
-Step 3 in Kargo. The top row holds the versions it found, and the diagram shows how they move from dev to prod:
+1. **Merge.** A pull request is merged to `main` in a service repo. Its CI calls the shared workflows in [ci-workflows](https://github.com/atkaridarshan-org/ci-workflows).
+2. **Build, scan, sign.** They build the image, push it to Amazon ECR as `main-<short sha>`, scan it, sign it and attach a list of its contents (SBOM).
+3. **dev.** Kargo writes the new version to `platform-gitops`, and Argo CD deploys it. Nobody has to do anything.
+4. **Release.** The team pushes a `vX.Y.Z` tag. The same steps publish a signed `X.Y.Z` image.
+5. **staging.** Kargo brings the release here by itself. Staging and prod only run releases.
+6. **prod.** Kargo opens a pull request with the versions that ran in staging. Merging it is the approval, and Argo CD deploys.
 
-![Kargo pipeline of Bookstore: charts and builds feed dev, dev's charts and the releases feed staging, and staging feeds prod](https://raw.githubusercontent.com/atkaridarshan-org/.github/main/docs/images/kargo/pipeline.jpg)
+In project namespaces, Kyverno refuses any image from the platform's registry that the shared workflows did not sign.
 
-## Platform repositories
+<br clear="both">
 
-Owned by `platform-team` and shared by every project.
+## A look inside
 
-| Repo | Owner | Purpose |
+<table>
+  <tr>
+    <td colspan="2"><img src="https://raw.githubusercontent.com/atkaridarshan-org/.github/main/docs/images/kargo/pipeline.jpg" alt="Kargo pipeline of Bookstore: charts and builds feed dev, dev's charts and the releases feed staging, and staging feeds prod"><br><b>Kargo</b> moves versions from dev to staging to prod.</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><img src="images/argocd.webp" alt="Argo CD overview: one tile per application with its version, all healthy and synced"><br><b>Argo CD</b> keeps the cluster equal to Git.</td>
+    <td width="50%" valign="top"><img src="images/grafana.webp" alt="Grafana dashboard of the Bookstore backend in prod: ready pods, requests, failed requests, error logs, response time, CPU and memory"><br><b>Grafana</b> shows traffic, load and logs.</td>
+  </tr>
+</table>
+
+## Projects
+
+**Bookstore** is a web shop for managing a book catalog, owned by `bookstore-team`.
+
+| Repository | Holds | Status |
 |---|---|---|
-| [ci-workflows](https://github.com/atkaridarshan-org/ci-workflows) | platform-team | Reusable build, scan, SBOM and signing workflows |
-| [helm-charts](https://github.com/atkaridarshan-org/helm-charts) | platform-team | Generic service chart, released as a Git tag and as an OCI package |
-| [backstage](https://github.com/atkaridarshan-org/backstage) | platform-team | Developer portal |
-| [software-templates](https://github.com/atkaridarshan-org/software-templates) | platform-team | Golden-path templates for new services |
-| platform-gitops (private) | platform-team | Argo CD, Kargo and cluster add-ons |
-| infra-live (private) | platform-team | Terraform for the AWS resources and the EKS cluster |
-| [.github](https://github.com/atkaridarshan-org/.github) | platform-team | This page and platform-wide decision records |
+| [bookstore-frontend](https://github.com/atkaridarshan-org/bookstore-frontend) | React web UI | [![CI](https://img.shields.io/github/actions/workflow/status/atkaridarshan-org/bookstore-frontend/ci.yml?branch=main&label=CI)](https://github.com/atkaridarshan-org/bookstore-frontend/actions/workflows/ci.yml) [![Latest release](https://img.shields.io/github/v/release/atkaridarshan-org/bookstore-frontend)](https://github.com/atkaridarshan-org/bookstore-frontend/releases/latest) |
+| [bookstore-backend](https://github.com/atkaridarshan-org/bookstore-backend) | Express API | [![CI](https://img.shields.io/github/actions/workflow/status/atkaridarshan-org/bookstore-backend/ci.yml?branch=main&label=CI)](https://github.com/atkaridarshan-org/bookstore-backend/actions/workflows/ci.yml) [![Latest release](https://img.shields.io/github/v/release/atkaridarshan-org/bookstore-backend)](https://github.com/atkaridarshan-org/bookstore-backend/releases/latest) |
+
+Project repositories are named `<project>-<component>`. `platform-team` sets up a new project once; its services then come from the golden-path templates in `software-templates`.
+
+## The shared platform
+
+Owned by `platform-team` and used by every project.
+
+| Repository | Holds | Status |
+|---|---|---|
+| [ci-workflows](https://github.com/atkaridarshan-org/ci-workflows) | Reusable build, scan, SBOM and signing workflows | [![Lint](https://img.shields.io/github/actions/workflow/status/atkaridarshan-org/ci-workflows/lint.yml?branch=main&label=lint)](https://github.com/atkaridarshan-org/ci-workflows/actions/workflows/lint.yml) [![Latest release](https://img.shields.io/github/v/release/atkaridarshan-org/ci-workflows)](https://github.com/atkaridarshan-org/ci-workflows/releases/latest) |
+| [helm-charts](https://github.com/atkaridarshan-org/helm-charts) | The chart every service is deployed with, released as a Git tag and as an OCI package | [![CI](https://img.shields.io/github/actions/workflow/status/atkaridarshan-org/helm-charts/charts.yml?branch=main&label=CI)](https://github.com/atkaridarshan-org/helm-charts/actions/workflows/charts.yml) [![Latest release](https://img.shields.io/github/v/release/atkaridarshan-org/helm-charts)](https://github.com/atkaridarshan-org/helm-charts/releases/latest) |
+| [backstage](https://github.com/atkaridarshan-org/backstage) | The developer portal: every service with its owner, docs, CI runs, Argo CD status and pods | [![CI](https://img.shields.io/github/actions/workflow/status/atkaridarshan-org/backstage/ci.yml?branch=main&label=CI)](https://github.com/atkaridarshan-org/backstage/actions/workflows/ci.yml) |
+| [software-templates](https://github.com/atkaridarshan-org/software-templates) | Golden-path templates to create, extend and retire services | |
+| [.github](https://github.com/atkaridarshan-org/.github) | This page and platform-wide decision records | |
+| platform-gitops (private) | What runs in the cluster: Argo CD, Kargo and add-ons | |
+| infra-live (private) | Terraform for the AWS resources and the EKS cluster | |
 
 ## Teams and ownership
 
 | Team | Owns |
 |---|---|
 | `platform-team` | Shared CI, the chart, GitOps, infrastructure and the portal |
-| `<project>-team` (e.g. `bookstore-team`) | The project's repositories and its deployment values in `platform-gitops` |
+| `<project>-team`, for example `bookstore-team` | The project's repositories and its deployment values in `platform-gitops` |
 
 The GitHub teams are the single source of truth for ownership. CODEOWNERS and ownership in Backstage use them directly, and each project has its own Argo CD project and namespaces, named after it. See [ADR 0002](https://github.com/atkaridarshan-org/.github/blob/main/docs/adr/0002-repository-topology-and-ownership.md).
 
@@ -63,7 +78,6 @@ The GitHub teams are the single source of truth for ownership. CODEOWNERS and ow
 - New here? Read [Start here](https://github.com/atkaridarshan-org/.github/blob/main/docs/start-here.md).
 - How to propose a change, name it and release it: [CONTRIBUTING.md](https://github.com/atkaridarshan-org/.github/blob/main/CONTRIBUTING.md).
 - Organization settings, and adding or removing people: [docs/organization.md](https://github.com/atkaridarshan-org/.github/blob/main/docs/organization.md).
+- How services write logs: [docs/logging.md](https://github.com/atkaridarshan-org/.github/blob/main/docs/logging.md).
+- Platform-wide decisions are in [docs/adr](https://github.com/atkaridarshan-org/.github/tree/main/docs/adr). Decisions that affect one repo are in that repo's `docs/adr/`.
 - Each repo's README explains what it holds, why it is built that way and how to use it.
-- Decisions that affect one repo are recorded in that repo's `docs/adr/`.
-- How services write logs is described in [docs/logging.md](https://github.com/atkaridarshan-org/.github/blob/main/docs/logging.md).
-- Platform-wide decisions are in [docs/adr](https://github.com/atkaridarshan-org/.github/tree/main/docs/adr).
