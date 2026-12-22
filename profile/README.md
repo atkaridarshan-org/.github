@@ -31,9 +31,9 @@ flowchart LR
 4. Argo CD syncs the merged change to the cluster. Kyverno rejects any image not signed by the platform pipeline.
 5. Backstage shows each service, its owner, docs, CI runs, Argo CD status and pods in one place.
 
-Step 3 in Kargo, with a release waiting for approval before it goes to prod:
+Step 3 in Kargo. The top row holds the versions it found, and the diagram shows how they move from dev to prod:
 
-![Kargo pipeline of Bookstore: charts and builds feed dev, dev's charts and the releases feed staging, and staging feeds prod](https://raw.githubusercontent.com/atkaridarshan-org/.github/main/docs/images/kargo-pipeline.jpg)
+![Kargo pipeline of Bookstore: charts and builds feed dev, dev's charts and the releases feed staging, and staging feeds prod](https://raw.githubusercontent.com/atkaridarshan-org/.github/main/docs/images/kargo/pipeline.jpg)
 
 ## Platform repositories
 
