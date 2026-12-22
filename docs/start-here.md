@@ -20,7 +20,7 @@ You do not need access to AWS or `kubectl` to work on a service.
 
 1. Clone the repo and create a branch.
 2. Make the change and run the service locally, as its README describes.
-3. Open a pull request. Its title becomes a line in the release notes, so write `type: what changed`, for example `fix: show an error when saving fails`.
+3. Open a pull request. Its title becomes a line in the release notes, so write `type: what changed`, for example `fix: show an error when saving fails`. See [Contributing](https://github.com/atkaridarshan-org/.github/blob/main/CONTRIBUTING.md).
 4. When CI passes and the pull request is merged, the new version reaches dev by itself. Open `<project>-dev.<domain>` to see it.
 5. To release, push a version tag:
 
