@@ -4,7 +4,8 @@ The shared platform that every project in `atkaridarshan-org` runs on. Owned by 
 
 | Part | What it does |
 |---|---|
-| [infra-live](https://github.com/atkaridarshan-org/infra-live) | Creates the network, the cluster and the image repositories in AWS |
+| [terraform-aws-platform](https://github.com/atkaridarshan-org/terraform-aws-platform) | Terraform modules for the network, the cluster, the image repositories and Argo CD |
+| [infra-live](https://github.com/atkaridarshan-org/infra-live) | Creates them in AWS, with this platform's settings |
 | [platform-gitops](https://github.com/atkaridarshan-org/platform-gitops) | Holds what runs in the cluster |
 | [helm-charts](https://github.com/atkaridarshan-org/helm-charts) | The chart every service is deployed with |
 | [ci-workflows](https://github.com/atkaridarshan-org/ci-workflows) | Builds, scans and signs every image |

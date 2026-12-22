@@ -59,17 +59,18 @@ Owned by `platform-team` and used by every project.
 |---|---|---|
 | [ci-workflows](https://github.com/atkaridarshan-org/ci-workflows) | Reusable build, scan, SBOM and signing workflows | [![Lint](https://img.shields.io/github/actions/workflow/status/atkaridarshan-org/ci-workflows/lint.yml?branch=main&label=lint)](https://github.com/atkaridarshan-org/ci-workflows/actions/workflows/lint.yml) [![Latest release](https://img.shields.io/github/v/release/atkaridarshan-org/ci-workflows)](https://github.com/atkaridarshan-org/ci-workflows/releases/latest) |
 | [helm-charts](https://github.com/atkaridarshan-org/helm-charts) | The chart every service is deployed with, released as a Git tag and as an OCI package | [![CI](https://img.shields.io/github/actions/workflow/status/atkaridarshan-org/helm-charts/charts.yml?branch=main&label=CI)](https://github.com/atkaridarshan-org/helm-charts/actions/workflows/charts.yml) [![Latest release](https://img.shields.io/github/v/release/atkaridarshan-org/helm-charts)](https://github.com/atkaridarshan-org/helm-charts/releases/latest) |
+| [terraform-aws-platform](https://github.com/atkaridarshan-org/terraform-aws-platform) | Terraform modules for the platform on AWS, with an example to copy | [![CI](https://img.shields.io/github/actions/workflow/status/atkaridarshan-org/terraform-aws-platform/ci.yml?branch=main&label=CI)](https://github.com/atkaridarshan-org/terraform-aws-platform/actions/workflows/ci.yml) [![Latest release](https://img.shields.io/github/v/release/atkaridarshan-org/terraform-aws-platform)](https://github.com/atkaridarshan-org/terraform-aws-platform/releases/latest) |
 | [backstage](https://github.com/atkaridarshan-org/backstage) | The developer portal: every service with its owner, docs, CI runs, Argo CD status and pods | [![CI](https://img.shields.io/github/actions/workflow/status/atkaridarshan-org/backstage/ci.yml?branch=main&label=CI)](https://github.com/atkaridarshan-org/backstage/actions/workflows/ci.yml) |
 | [software-templates](https://github.com/atkaridarshan-org/software-templates) | Golden-path templates to create, extend and retire services | |
 | [.github](https://github.com/atkaridarshan-org/.github) | This page and platform-wide decision records | |
 | platform-gitops (private) | What runs in the cluster: Argo CD, Kargo and add-ons | |
-| infra-live (private) | Terraform for the AWS resources and the EKS cluster | |
+| infra-live (private) | This platform's own AWS setup, built from those modules | |
 
 ## Teams and ownership
 
 | Team | Owns |
 |---|---|
-| `platform-team` | Shared CI, the chart, GitOps, infrastructure and the portal |
+| `platform-team` | Shared CI, the chart, the Terraform modules, GitOps, infrastructure and the portal |
 | `<project>-team`, for example `bookstore-team` | The project's repositories and its deployment values in `platform-gitops` |
 
 The GitHub teams are the single source of truth for ownership. CODEOWNERS and ownership in Backstage use them directly, and each project has its own Argo CD project and namespaces, named after it. See [ADR 0002](https://github.com/atkaridarshan-org/.github/blob/main/docs/adr/0002-repository-topology-and-ownership.md).
