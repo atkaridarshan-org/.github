@@ -61,6 +61,7 @@ The GitHub teams are the single source of truth for ownership. CODEOWNERS and ow
 ## Documentation
 
 - New here? Read [Start here](https://github.com/atkaridarshan-org/.github/blob/main/docs/start-here.md).
+- How to propose a change, name it and release it: [CONTRIBUTING.md](https://github.com/atkaridarshan-org/.github/blob/main/CONTRIBUTING.md).
 - Organization settings, and adding or removing people: [docs/organization.md](https://github.com/atkaridarshan-org/.github/blob/main/docs/organization.md).
 - Each repo's README explains what it holds, why it is built that way and how to use it.
 - Decisions that affect one repo are recorded in that repo's `docs/adr/`.
