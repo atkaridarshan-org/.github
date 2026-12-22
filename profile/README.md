@@ -6,7 +6,7 @@ Projects and the shared platform they run on. Each project owns its own reposito
 
 | Project | Repositories | Team |
 |---|---|---|
-| **Bookstore**: a web shop for managing a book catalog | [bookstore-frontend](https://github.com/atkaridarshan-org/bookstore-frontend), [bookstore-backend](https://github.com/atkaridarshan-org/bookstore-backend) | `bookstore-team` |
+| **Bookstore**: a web shop for managing a book catalog | [bookstore-frontend](https://github.com/atkaridarshan-org/bookstore-frontend), [bookstore-backend](https://github.com/atkaridarshan-org/bookstore-backend), [bookstore-orders](https://github.com/atkaridarshan-org/bookstore-orders) | `bookstore-team` |
 
 Project repositories are named `<project>-<component>`. A new project gets its repositories, team and deployment from the golden-path templates in `software-templates`.
 
@@ -42,7 +42,7 @@ Owned by `platform-team` and shared by every project.
 | [backstage](https://github.com/atkaridarshan-org/backstage) | platform-team | Developer portal |
 | [software-templates](https://github.com/atkaridarshan-org/software-templates) | platform-team | Golden-path templates for new services |
 | platform-gitops (private) | platform-team | Argo CD, Kargo and cluster add-ons |
-| infra-live (private) | platform-team | Terraform for the AWS account and the EKS cluster |
+| infra-live (private) | platform-team | Terraform for the AWS resources and the EKS cluster |
 | [.github](https://github.com/atkaridarshan-org/.github) | platform-team | This page and platform-wide decision records |
 
 ## Teams and ownership

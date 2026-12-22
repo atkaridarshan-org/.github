@@ -4,6 +4,8 @@ An ADR records one significant decision: the situation, what was chosen, what wa
 
 This folder holds decisions that span the platform. Decisions that affect a single repo live in that repo's `docs/adr/`.
 
+The *blueprint* that some records mention is [cloudnative-devops-blueprint](https://github.com/atkaridarshan04/cloudnative-devops-blueprint), the single repository the platform grew out of.
+
 | ADR | Title | Status |
 |---|---|---|
 | [0001](0001-backstage-as-the-developer-portal.md) | Backstage as the developer portal | accepted |

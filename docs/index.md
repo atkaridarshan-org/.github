@@ -11,4 +11,7 @@ The shared platform that every project in `atkaridarshan-org` runs on. Owned by 
 | [software-templates](https://github.com/atkaridarshan-org/software-templates) | Creates new services from the portal |
 | [backstage](https://github.com/atkaridarshan-org/backstage) | The developer portal |
 
-Decisions that span the platform are listed under [architecture decision records](adr/README.md).
+How a change travels from a merge to production is shown on the [organization page](https://github.com/atkaridarshan-org#how-a-change-reaches-production).
+
+- [Logging](logging.md): how services write logs
+- [Architecture decision records](adr/README.md): decisions that span the platform
