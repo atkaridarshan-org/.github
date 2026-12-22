@@ -1,12 +1,20 @@
 # atkaridarshan-org
 
-A small, realistic internal developer platform (IDP), built as a learning project from [cloudnative-devops-blueprint](https://github.com/atkaridarshan04/cloudnative-devops-blueprint). Services are built and signed by shared CI, deployed with GitOps to one EKS cluster, and presented to developers through a Backstage portal.
+Projects and the shared platform they run on. Each project owns its own repositories; the platform team provides what every project uses: CI that builds, scans and signs images, a deployment chart, GitOps delivery to EKS, and a Backstage developer portal.
+
+## Projects
+
+| Project | Repositories | Team |
+|---|---|---|
+| **Bookstore**: a web shop for managing a book catalog | [bookstore-frontend](https://github.com/atkaridarshan-org/bookstore-frontend), [bookstore-backend](https://github.com/atkaridarshan-org/bookstore-backend) | `bookstore-team` |
+
+Project repositories are named `<project>-<component>`. A new project gets its repositories, team and deployment from the golden-path templates in `software-templates`.
 
 ## How a change reaches production
 
 ```mermaid
 flowchart LR
-  dev[Developer] -->|PR + tag vX.Y.Z| app[service repo]
+  dev[Developer] -->|merge to main / tag vX.Y.Z| app[service repo]
   app -->|calls| ci[ci-workflows]
   ci -->|signed image + SBOM| ghcr[(GHCR)]
   ghcr -->|new tag| kargo[Kargo]
@@ -17,18 +25,18 @@ flowchart LR
   backstage[Backstage] -.->|reads| app & gitops & argocd & eks
 ```
 
-1. A developer merges a PR in a service repo and pushes a `vX.Y.Z` tag.
-2. The service's CI calls the shared workflows in `ci-workflows`: build, scan, SBOM, keyless signature, push to GHCR.
-3. Kargo sees the new tag and opens a promotion PR in `platform-gitops`, stage by stage (dev, staging, prod).
+1. A developer merges a PR to `main` in a service repo. The service's CI calls the shared workflows in `ci-workflows`, which build, scan, describe (SBOM) and sign the image and push it to GHCR as `main-<short sha>`. The dev environment follows these builds automatically.
+2. To release, the team pushes a `vX.Y.Z` tag, which publishes a signed `X.Y.Z` image.
+3. Kargo promotes releases through `platform-gitops`: to staging, then to prod through a reviewed promotion PR. Staging and prod only ever run `X.Y.Z` images, and prod runs the exact digest that staging ran.
 4. Argo CD syncs the merged change to the cluster. Kyverno rejects any image not signed by the platform pipeline.
-5. Backstage shows the service, its owner, docs, CI runs, Argo CD status and pods in one place.
+5. Backstage shows each service, its owner, docs, CI runs, Argo CD status and pods in one place.
 
-## Repositories
+## Platform repositories
+
+Owned by `platform-team` and shared by every project.
 
 | Repo | Owner | Purpose |
 |---|---|---|
-| [bookstore-frontend](https://github.com/atkaridarshan-org/bookstore-frontend) | bookstore-team | React UI |
-| [bookstore-backend](https://github.com/atkaridarshan-org/bookstore-backend) | bookstore-team | Express API |
 | [ci-workflows](https://github.com/atkaridarshan-org/ci-workflows) | platform-team | Reusable build, scan, SBOM and signing workflows |
 | [helm-charts](https://github.com/atkaridarshan-org/helm-charts) | platform-team | Generic service chart, published to GHCR as OCI |
 | [backstage](https://github.com/atkaridarshan-org/backstage) | platform-team | Developer portal |
@@ -42,7 +50,7 @@ flowchart LR
 | Team | Owns |
 |---|---|
 | `platform-team` | Shared CI, the chart, GitOps, infrastructure and the portal |
-| `bookstore-team` | The bookstore services and their deployment values |
+| `<project>-team` (e.g. `bookstore-team`) | The project's repositories and its deployment values in `platform-gitops` |
 
 The GitHub teams are the single source of truth for ownership. CODEOWNERS, Backstage ownership, Argo CD projects and Kubernetes namespace access are all derived from them. See [ADR 0002](https://github.com/atkaridarshan-org/.github/blob/main/docs/adr/0002-repository-topology-and-ownership.md).
 
