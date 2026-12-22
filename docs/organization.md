@@ -8,6 +8,7 @@ The settings the platform relies on, and what to do when someone joins or leaves
 |---|---|---|
 | Base permission for members | Read | Everyone can read everything; teams give write access |
 | Members may create repositories | No | Services are created with the portal's templates, so none starts without CI and an owner |
+| Members may create teams | No | A team whose name ends in `-team` may run the portal's templates |
 | Two-factor authentication | Required | One stolen password must not give access to the code that deploys to production |
 | Default permission of `GITHUB_TOKEN` | Read | A workflow has to ask for more |
 | Ruleset `protect-main` on each public repo | Pull requests only, no force push, no deletion of `main` | See [ADR 0002](adr/0002-repository-topology-and-ownership.md), also for private repos and required reviews |
@@ -31,6 +32,9 @@ How to create the GitHub Apps of Argo CD, Kargo and the portal is described in `
 |---|---|
 | `platform-team` | Maintain on every repo |
 | `<project>-team` | Maintain on its own repos, write on `platform-gitops`, where CODEOWNERS makes it responsible for `apps/<project>/` |
+| Any other, for example `guests` | Reading only: whatever the base permission allows, plus read on repos given to the team |
+
+The name decides what a team may do in the portal: only teams ending in `-team` can run templates. Do not name a team for visitors that way.
 
 ## Someone joins
 
