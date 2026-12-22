@@ -16,7 +16,7 @@ Each service has two independently versioned artifacts: its container image (bui
 | Who changes it | CI and Kargo | Kargo | Kargo PR, approved by the owning team |
 
 - Images: a merge to `main` publishes `main-<short sha>`; a `vX.Y.Z` tag publishes `X.Y.Z`. Both are signed by the platform pipeline. Kargo watches two streams: `main-*` builds feed dev only, and semver releases feed staging and then prod. A `main-*` image can never reach staging or prod.
-- Charts: each environment's Argo CD Application pins `targetRevision` to an exact chart version from `oci://ghcr.io/atkaridarshan-org/charts`. A chart upgrade is a PR per environment, in order.
+- Charts: each environment's Argo CD Application pins an exact chart release, a `service-X.Y.Z` tag in the public `helm-charts` repo, so reading it needs no credentials. A chart upgrade is a PR per environment, in order.
 - Everything an environment runs is written in `platform-gitops`, so Git history answers what ran where and when.
 - CI is GitHub Actions only; Jenkins is retired. Delivery to the cluster is GitOps (Argo CD and Kargo), not a pipeline step: CI never talks to the cluster.
 

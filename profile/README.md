@@ -16,16 +16,16 @@ Project repositories are named `<project>-<component>`. A new project gets its r
 flowchart LR
   dev[Developer] -->|merge to main / tag vX.Y.Z| app[service repo]
   app -->|calls| ci[ci-workflows]
-  ci -->|signed image + SBOM| ghcr[(GHCR)]
-  ghcr -->|new tag| kargo[Kargo]
-  kargo -->|PR: bump values| gitops[platform-gitops]
+  ci -->|signed image + SBOM| ecr[(Amazon ECR)]
+  ecr -->|new tag| kargo[Kargo]
+  kargo -->|commit or PR: bump values| gitops[platform-gitops]
   gitops -->|sync| argocd[Argo CD]
   argocd --> eks[(EKS: dev, staging, prod)]
   kyverno[Kyverno] -.->|admits only images signed by ci-workflows| eks
   backstage[Backstage] -.->|reads| app & gitops & argocd & eks
 ```
 
-1. A developer merges a PR to `main` in a service repo. The service's CI calls the shared workflows in `ci-workflows`, which build, scan, describe (SBOM) and sign the image and push it to GHCR as `main-<short sha>`. The dev environment follows these builds automatically.
+1. A developer merges a PR to `main` in a service repo. The service's CI calls the shared workflows in `ci-workflows`, which build, scan, describe (SBOM) and sign the image and push it to Amazon ECR as `main-<short sha>`. The dev environment follows these builds automatically.
 2. To release, the team pushes a `vX.Y.Z` tag, which publishes a signed `X.Y.Z` image.
 3. Kargo promotes releases through `platform-gitops`: to staging, then to prod through a reviewed promotion PR. Staging and prod only ever run `X.Y.Z` images, and prod runs the exact digest that staging ran.
 4. Argo CD syncs the merged change to the cluster. Kyverno rejects any image not signed by the platform pipeline.
@@ -38,7 +38,7 @@ Owned by `platform-team` and shared by every project.
 | Repo | Owner | Purpose |
 |---|---|---|
 | [ci-workflows](https://github.com/atkaridarshan-org/ci-workflows) | platform-team | Reusable build, scan, SBOM and signing workflows |
-| [helm-charts](https://github.com/atkaridarshan-org/helm-charts) | platform-team | Generic service chart, published to GHCR as OCI |
+| [helm-charts](https://github.com/atkaridarshan-org/helm-charts) | platform-team | Generic service chart, released as a Git tag and as an OCI package |
 | [backstage](https://github.com/atkaridarshan-org/backstage) | platform-team | Developer portal |
 | [software-templates](https://github.com/atkaridarshan-org/software-templates) | platform-team | Golden-path templates for new services |
 | platform-gitops (private) | platform-team | Argo CD, Kargo and cluster add-ons |
