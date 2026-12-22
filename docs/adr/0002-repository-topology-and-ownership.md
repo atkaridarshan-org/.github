@@ -9,7 +9,7 @@ The blueprint is a single repo holding application code, CI, Helm, Kustomize, ra
 
 ## Decision
 
-One GitHub organization with one repo per concern:
+One GitHub organization holding projects and a shared platform. Each project (Bookstore is the first) has its own repositories, named `<project>-<component>`, and its own team, `<project>-team`. Platform repositories have no project prefix and are owned by `platform-team`. One repo per concern:
 
 | Repo | Visibility | Owner |
 |---|---|---|
