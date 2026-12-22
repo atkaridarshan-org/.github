@@ -31,7 +31,8 @@ In project namespaces, Kyverno refuses any image from the platform's registry th
 
 <table>
   <tr>
-    <td colspan="2"><img src="https://raw.githubusercontent.com/atkaridarshan-org/.github/main/docs/images/kargo/pipeline.jpg" alt="Kargo pipeline of Bookstore: charts and builds feed dev, dev's charts and the releases feed staging, and staging feeds prod"><br><b>Kargo</b> moves versions from dev to staging to prod.</td>
+    <td width="50%" valign="top"><img src="images/backstage.webp" alt="Backstage page of bookstore-backend: recent CI runs, owner and description, and links to metrics, logs and the delivery pipeline"><br><b>Backstage</b> is where a team starts: every service in one place.</td>
+    <td width="50%" valign="top"><img src="https://raw.githubusercontent.com/atkaridarshan-org/.github/main/docs/images/kargo/pipeline.jpg" alt="Kargo pipeline of Bookstore: charts and builds feed dev, dev's charts and the releases feed staging, and staging feeds prod"><br><b>Kargo</b> moves versions from dev to staging to prod.</td>
   </tr>
   <tr>
     <td width="50%" valign="top"><img src="images/argocd.webp" alt="Argo CD overview: one tile per application with its version, all healthy and synced"><br><b>Argo CD</b> keeps the cluster equal to Git.</td>
