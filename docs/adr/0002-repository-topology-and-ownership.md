@@ -14,7 +14,7 @@ One GitHub organization holding projects and a shared platform. Each project (Bo
 | Repo | Visibility | Owner |
 |---|---|---|
 | `bookstore-frontend`, `bookstore-backend` | public | bookstore-team |
-| `ci-workflows`, `helm-charts`, `terraform-aws-platform`, `backstage`, `software-templates`, `.github` | public | platform-team |
+| `ci-workflows`, `helm-charts`, `terraform-aws-platform`, `platform-gitops-template`, `backstage`, `software-templates`, `.github` | public | platform-team |
 | `platform-gitops` | private | platform-team; bookstore-team co-owns `apps/bookstore/` |
 | `infra-live` | private | platform-team |
 
