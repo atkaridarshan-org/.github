@@ -17,11 +17,11 @@ Each project owns its repositories. The platform team provides what every projec
 A merge goes to dev. A version tag goes to staging, and to prod once a person agrees.
 
 1. **Merge.** A pull request is merged to `main` in a service repo. Its CI calls the shared workflows in [ci-workflows](https://github.com/atkaridarshan-org/ci-workflows).
-2. **Build, scan, sign.** They build the image, push it to Amazon ECR as `main-<short sha>`, scan it, sign it and attach a list of its contents (SBOM).
+2. **Build, scan, sign.** They build the image, push it to Amazon ECR, scan it, sign it and attach a list of its contents (SBOM). It gets its version, `main-<short sha>`, last, so a version always stands for a signed image.
 3. **dev.** Kargo writes the new version to `platform-gitops`, and Argo CD deploys it. Nobody has to do anything.
 4. **Release.** The team pushes a `vX.Y.Z` tag. The same steps publish a signed `X.Y.Z` image.
 5. **staging.** Kargo brings the release here by itself. Staging and prod only run releases.
-6. **prod.** Kargo opens a pull request with the versions that ran in staging. Merging it is the approval, and Argo CD deploys.
+6. **prod.** Kargo opens a pull request with the versions that ran in staging. Merging it is the approval, and Argo CD deploys. A service can be released as a canary: the new version runs on a few pods first, and the old one comes back by itself if it fails there.
 
 In project namespaces, Kyverno refuses any image from the platform's registry that the shared workflows did not sign.
 
@@ -60,10 +60,11 @@ Owned by `platform-team` and used by every project.
 | [ci-workflows](https://github.com/atkaridarshan-org/ci-workflows) | Reusable build, scan, SBOM and signing workflows | [![Lint](https://img.shields.io/github/actions/workflow/status/atkaridarshan-org/ci-workflows/lint.yml?branch=main&label=lint)](https://github.com/atkaridarshan-org/ci-workflows/actions/workflows/lint.yml) [![Latest release](https://img.shields.io/github/v/release/atkaridarshan-org/ci-workflows)](https://github.com/atkaridarshan-org/ci-workflows/releases/latest) |
 | [helm-charts](https://github.com/atkaridarshan-org/helm-charts) | The chart every service is deployed with, released as a Git tag and as an OCI package | [![CI](https://img.shields.io/github/actions/workflow/status/atkaridarshan-org/helm-charts/charts.yml?branch=main&label=CI)](https://github.com/atkaridarshan-org/helm-charts/actions/workflows/charts.yml) [![Latest release](https://img.shields.io/github/v/release/atkaridarshan-org/helm-charts)](https://github.com/atkaridarshan-org/helm-charts/releases/latest) |
 | [terraform-aws-platform](https://github.com/atkaridarshan-org/terraform-aws-platform) | Terraform modules for the platform on AWS, with an example to copy | [![CI](https://img.shields.io/github/actions/workflow/status/atkaridarshan-org/terraform-aws-platform/ci.yml?branch=main&label=CI)](https://github.com/atkaridarshan-org/terraform-aws-platform/actions/workflows/ci.yml) [![Latest release](https://img.shields.io/github/v/release/atkaridarshan-org/terraform-aws-platform)](https://github.com/atkaridarshan-org/terraform-aws-platform/releases/latest) |
-| [backstage](https://github.com/atkaridarshan-org/backstage) | The developer portal: every service with its owner, docs, CI runs, Argo CD status and pods | [![CI](https://img.shields.io/github/actions/workflow/status/atkaridarshan-org/backstage/ci.yml?branch=main&label=CI)](https://github.com/atkaridarshan-org/backstage/actions/workflows/ci.yml) |
+| [backstage](https://github.com/atkaridarshan-org/backstage) | The developer portal: every service with its owner, docs, CI runs, Argo CD status and pods | [![CI](https://img.shields.io/github/actions/workflow/status/atkaridarshan-org/backstage/ci.yml?branch=main&label=CI)](https://github.com/atkaridarshan-org/backstage/actions/workflows/ci.yml) [![Latest release](https://img.shields.io/github/v/release/atkaridarshan-org/backstage)](https://github.com/atkaridarshan-org/backstage/releases/latest) |
 | [software-templates](https://github.com/atkaridarshan-org/software-templates) | Golden-path templates to create, extend and retire services | |
 | [.github](https://github.com/atkaridarshan-org/.github) | This page and platform-wide decision records | |
-| platform-gitops (private) | What runs in the cluster: Argo CD, Kargo and add-ons | |
+| [platform-gitops-template](https://github.com/atkaridarshan-org/platform-gitops-template) | A GitOps repo to copy, for running such a platform on your own clusters | [![Latest release](https://img.shields.io/github/v/release/atkaridarshan-org/platform-gitops-template)](https://github.com/atkaridarshan-org/platform-gitops-template/releases/latest) |
+| platform-gitops (private) | What runs in this platform's cluster: Argo CD, Kargo and add-ons | |
 | infra-live (private) | This platform's own AWS setup, built from those modules | |
 
 ## Teams and ownership
