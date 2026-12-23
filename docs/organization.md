@@ -12,6 +12,7 @@ The settings the platform relies on, and what to do when someone joins or leaves
 | Two-factor authentication | Required | One stolen password must not give access to the code that deploys to production |
 | Default permission of `GITHUB_TOKEN` | Read | A workflow has to ask for more |
 | Ruleset `protect-main` on each public repo | Pull requests only, no force push, no deletion of `main` | See [ADR 0002](adr/0002-repository-topology-and-ownership.md), also for private repos and required reviews |
+| Ruleset `protect-releases` on `helm-charts`, for tags matching `service-*` | No changes, no deletion | Argo CD deploys charts from these tags, so a released version must stay what it was. A bad release is fixed with a new version |
 | Private vulnerability reporting on each public repo | On | [SECURITY.md](https://github.com/atkaridarshan-org/.github/blob/main/SECURITY.md) tells people to use it |
 
 The shared CI reads three Actions variables. They are identifiers, not secrets, and must equal the values in `settings.tfvars` in `infra-live`:
