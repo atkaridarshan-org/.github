@@ -21,7 +21,7 @@ You do not need access to AWS or `kubectl` to work on a service.
 1. Clone the repo and create a branch.
 2. Make the change and run the service locally, as its README describes.
 3. Open a pull request. Its title becomes a line in the release notes, so write `type: what changed`, for example `fix: show an error when saving fails`. See [Contributing](https://github.com/atkaridarshan-org/.github/blob/main/CONTRIBUTING.md).
-4. When CI passes and the pull request is merged, the new version reaches dev by itself. Open `<project>-dev.<domain>` to see it.
+4. When CI passes and the pull request is merged, the new version reaches dev by itself. If the service has a public address, it is under `hostnames` in `apps/<project>/dev/<service>/values.yaml` in `platform-gitops`, for example `bookstore-dev.<domain>`.
 5. To release, push a version tag:
 
    ```bash
@@ -35,6 +35,7 @@ You do not need access to AWS or `kubectl` to work on a service.
 | You want to | Go to |
 |---|---|
 | Create a service, add it to staging or prod, or retire it | **Create** in the portal |
+| Change a service's environment variables | **Change environment variables**, under **Links** on its page in the portal |
 | See why a change has not arrived | `docs/how-it-works.md` in `platform-gitops` |
 | Fix a broken service | The service's runbook, in its docs |
 | Know why something is built this way | [Decision records](adr/README.md), and `docs/adr/` in each repo |
