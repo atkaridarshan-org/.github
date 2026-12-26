@@ -7,6 +7,12 @@ Each project owns its repositories. The platform team provides what every projec
 
 **[Start here](https://github.com/atkaridarshan-org/.github/blob/main/docs/start-here.md)** · [Contributing](https://github.com/atkaridarshan-org/.github/blob/main/CONTRIBUTING.md) · [Decision records](https://github.com/atkaridarshan-org/.github/tree/main/docs/adr)
 
+## Walk through the platform
+
+<a href="https://atkaridarshan-org.github.io/platform-world/"><img src="images/platform-world.webp" alt="A 3D office at night: five desks, for Developers, Build, Security, Release and Operations, around a cluster with dev, staging and prod" width="100%"></a>
+
+**[Open the office](https://atkaridarshan-org.github.io/platform-world/)** and follow a change from desk to desk: ship it, release it, break it, or try to skip the pipeline. It runs in the browser with simulated data. The code is in [platform-world](https://github.com/atkaridarshan-org/platform-world).
+
 ## How a change reaches production
 
 <picture>
