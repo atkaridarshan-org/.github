@@ -13,8 +13,9 @@ You do not need access to AWS or `kubectl` to work on a service.
 ## Read first
 
 1. [How a change reaches production](https://github.com/atkaridarshan-org#how-a-change-reaches-production), with a diagram.
-2. The README of the service you will work on. It says how to run it on your computer.
-3. [Logging](logging.md), before you add a log line.
+2. [From idea to production](https://youtu.be/ASg3DiRJKv8), a 12-minute video that follows one new service through the platform.
+3. The README of the service you will work on. It says how to run it on your computer.
+4. [Logging](logging.md), before you add a log line.
 
 ## Make a first change
 
