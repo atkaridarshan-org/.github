@@ -13,6 +13,15 @@ Each project owns its repositories. The platform team provides what every projec
 
 **[Open the office](https://atkaridarshan-org.github.io/platform-world/)** and follow a change from desk to desk: ship it, release it, break it, or try to skip the pipeline. It runs in the browser with simulated data. The code is in [platform-world](https://github.com/atkaridarshan-org/platform-world).
 
+## Watch it on the real platform
+
+<table>
+  <tr>
+    <td width="50%"><a href="https://youtu.be/ASg3DiRJKv8"><img src="images/video.webp" alt="Play the video: Idea to production, with the screens of Backstage, Kargo and Argo CD"></a></td>
+    <td width="50%"><b><a href="https://youtu.be/ASg3DiRJKv8">From idea to production</a></b> (12 minutes, with captions)<br><br>One new service, from a form in Backstage to dev, staging and prod, until it is retired. You see the real screens of Backstage, GitHub, Argo CD, Kargo and Grafana.</td>
+  </tr>
+</table>
+
 ## How a change reaches production
 
 <picture>
