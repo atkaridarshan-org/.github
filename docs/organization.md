@@ -23,7 +23,15 @@ gh variable set AWS_REGION --org <org> --visibility all --body <region>
 gh variable set PLATFORM_NAME --org <org> --visibility all --body <name>
 ```
 
-`--visibility all` matters: without it only private repos can read the variables, and every public service fails to publish.
+`--visibility all` matters: the default, `private`, leaves out public repos, and every public service fails to publish.
+
+On GitHub's free plan, private repos cannot read organization variables at all. `platform-gitops` is private and its daily image scan needs all three, so set them on that repo too:
+
+```bash
+gh variable set AWS_ACCOUNT_ID --repo <org>/platform-gitops --body <account id>
+gh variable set AWS_REGION --repo <org>/platform-gitops --body <region>
+gh variable set PLATFORM_NAME --repo <org>/platform-gitops --body <name>
+```
 
 How to create the GitHub Apps of Argo CD, Kargo and the portal is described in `platform-gitops`, in `docs/github-apps.md`.
 
