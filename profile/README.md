@@ -32,13 +32,13 @@ Each project owns its repositories. The platform team provides what every projec
 A merge goes to dev. A version tag goes to staging, and to prod once a person agrees.
 
 1. **Merge.** A pull request is merged to `main` in a service repo. Its CI calls the shared workflows in [ci-workflows](https://github.com/atkaridarshan-org/ci-workflows).
-2. **Build, scan, sign.** They build the image, push it to Amazon ECR, scan it, sign it and attach a list of its contents (SBOM). It gets its version, `main-<short sha>`, last, so a version always stands for a signed image.
+2. **Build, scan, sign.** They build the image, push it to Amazon ECR, scan it, sign it and attach a list of its contents (SBOM) and a record of how it was built (provenance). A critical vulnerability with a fix stops the release. The image gets its version, `main-<short sha>`, last, so a version always stands for a signed image.
 3. **dev.** Kargo writes the new version to `platform-gitops`, and Argo CD deploys it. Nobody has to do anything.
 4. **Release.** The team pushes a `vX.Y.Z` tag. The same steps publish a signed `X.Y.Z` image.
 5. **staging.** Kargo brings the release here by itself. Staging and prod only run releases.
 6. **prod.** Kargo opens a pull request with the versions that ran in staging. Merging it is the approval, and Argo CD deploys. A service can be released as a canary: the new version runs on a few pods first, and the old one comes back by itself if it fails there.
 
-In project namespaces, Kyverno refuses any image from the platform's registry that the shared workflows did not sign.
+In project namespaces, Kyverno refuses any image from the platform's registry that the shared workflows did not sign, or that has no signed SBOM. The deployed images are scanned again every day, because new vulnerabilities appear after a release.
 
 <br clear="both">
 
