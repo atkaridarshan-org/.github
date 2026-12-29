@@ -11,6 +11,7 @@ The shared platform that every project in `atkaridarshan-org` runs on. Owned by 
 | [ci-workflows](https://github.com/atkaridarshan-org/ci-workflows) | Builds, scans and signs every image |
 | [software-templates](https://github.com/atkaridarshan-org/software-templates) | Creates new services from the portal |
 | [backstage](https://github.com/atkaridarshan-org/backstage) | The developer portal |
+| [platform-gitops-template](https://github.com/atkaridarshan-org/platform-gitops-template) | A public copy of the setup in `platform-gitops`, to start your own platform from |
 
 How a change travels from a merge to production is shown on the [organization page](https://github.com/atkaridarshan-org#how-a-change-reaches-production).
 
