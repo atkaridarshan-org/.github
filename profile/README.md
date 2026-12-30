@@ -1,26 +1,25 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/banner-dark.svg">
-  <img src="images/banner-light.svg" alt="atkaridarshan-org: projects, and the shared platform they run on" width="100%">
+  <img src="images/banner-light.svg" alt="atkaridarshan-org: platform engineering and DevOps on AWS and Kubernetes" width="100%">
 </picture>
 
-Each project owns its repositories. The platform team provides what every project uses: CI that builds, scans and signs images, a deployment chart, GitOps delivery to Amazon EKS, and a Backstage developer portal.
+A complete delivery platform on Amazon EKS, and the services that run on it. Terraform builds the infrastructure, one shared pipeline builds, scans and signs every image, and Git decides what runs in dev, staging and prod.
 
 **[Start here](https://github.com/atkaridarshan-org/.github/blob/main/docs/start-here.md)** · [Contributing](https://github.com/atkaridarshan-org/.github/blob/main/CONTRIBUTING.md) · [Decision records](https://github.com/atkaridarshan-org/.github/tree/main/docs/adr)
 
-## Walk through the platform
+## What it covers
 
-<a href="https://atkaridarshan-org.github.io/platform-world/"><img src="images/platform-world.webp" alt="A 3D office at night: five desks, for Developers, Build, Security, Release and Operations, around a cluster with dev, staging and prod" width="100%"></a>
+| Area | What is in place | Code |
+|---|---|---|
+| **Infrastructure** | Network, EKS cluster, image repositories and IAM roles, as Terraform modules | [terraform-aws-platform](https://github.com/atkaridarshan-org/terraform-aws-platform)<br>[![CI](https://img.shields.io/github/actions/workflow/status/atkaridarshan-org/terraform-aws-platform/ci.yml?branch=main&label=CI)](https://github.com/atkaridarshan-org/terraform-aws-platform/actions/workflows/ci.yml) [![Latest release](https://img.shields.io/github/v/release/atkaridarshan-org/terraform-aws-platform)](https://github.com/atkaridarshan-org/terraform-aws-platform/releases/latest) |
+| **CI/CD** | Reusable GitHub Actions workflows that sign in to AWS without stored keys | [ci-workflows](https://github.com/atkaridarshan-org/ci-workflows)<br>[![Lint](https://img.shields.io/github/actions/workflow/status/atkaridarshan-org/ci-workflows/lint.yml?branch=main&label=lint)](https://github.com/atkaridarshan-org/ci-workflows/actions/workflows/lint.yml) [![Latest release](https://img.shields.io/github/v/release/atkaridarshan-org/ci-workflows)](https://github.com/atkaridarshan-org/ci-workflows/releases/latest) |
+| **GitOps and releases** | Argo CD deploys from Git, Kargo moves versions between environments, and prod waits for an approval | [platform-gitops-template](https://github.com/atkaridarshan-org/platform-gitops-template)<br>[![Latest release](https://img.shields.io/github/v/release/atkaridarshan-org/platform-gitops-template)](https://github.com/atkaridarshan-org/platform-gitops-template/releases/latest) |
+| **Kubernetes** | One Helm chart for every service, with autoscaling, disruption budgets and canary releases | [helm-charts](https://github.com/atkaridarshan-org/helm-charts)<br>[![CI](https://img.shields.io/github/actions/workflow/status/atkaridarshan-org/helm-charts/charts.yml?branch=main&label=CI)](https://github.com/atkaridarshan-org/helm-charts/actions/workflows/charts.yml) [![Latest release](https://img.shields.io/github/v/release/atkaridarshan-org/helm-charts)](https://github.com/atkaridarshan-org/helm-charts/releases/latest) |
+| **Security** | Vulnerability scans, signed images with an SBOM, and Kyverno, which blocks unsigned ones | [ci-workflows](https://github.com/atkaridarshan-org/ci-workflows), [platform-gitops-template](https://github.com/atkaridarshan-org/platform-gitops-template) |
+| **Monitoring and operations** | Prometheus, Grafana and Loki, with alerts, runbooks and database backups | [platform-gitops-template](https://github.com/atkaridarshan-org/platform-gitops-template) |
+| **Developer experience** | A Backstage portal and templates to create, extend and retire services | [backstage](https://github.com/atkaridarshan-org/backstage)<br>[![CI](https://img.shields.io/github/actions/workflow/status/atkaridarshan-org/backstage/ci.yml?branch=main&label=CI)](https://github.com/atkaridarshan-org/backstage/actions/workflows/ci.yml) [![Latest release](https://img.shields.io/github/v/release/atkaridarshan-org/backstage)](https://github.com/atkaridarshan-org/backstage/releases/latest)<br>[software-templates](https://github.com/atkaridarshan-org/software-templates) |
 
-**[Open the office](https://atkaridarshan-org.github.io/platform-world/)** and follow a change from desk to desk: ship it, release it, break it, or try to skip the pipeline. It runs in the browser with simulated data. The code is in [platform-world](https://github.com/atkaridarshan-org/platform-world).
-
-## Watch it on the real platform
-
-<table>
-  <tr>
-    <td width="50%"><a href="https://youtu.be/ASg3DiRJKv8"><img src="images/video.webp" alt="Play the video: Idea to production, with the screens of Backstage, Kargo and Argo CD"></a></td>
-    <td width="50%"><b><a href="https://youtu.be/ASg3DiRJKv8">From idea to production</a></b> (12 minutes, with captions)<br><br>One new service, from a form in Backstage to dev, staging and prod, until it is retired. You see the real screens of Backstage, GitHub, Argo CD, Kargo and Grafana.</td>
-  </tr>
-</table>
+`platform-team` owns all of it, and every project uses it. Two more repos are private: `platform-gitops`, with what runs in this cluster, and `infra-live`, with this platform's own AWS setup. `platform-gitops-template` is a public version of the first, to start your own platform from.
 
 ## Architecture
 
@@ -51,16 +50,25 @@ In project namespaces, Kyverno refuses any image from the platform's registry th
 
 <br clear="both">
 
+## See it run
+
+<table>
+  <tr>
+    <td width="50%" valign="top"><a href="https://youtu.be/ASg3DiRJKv8"><img src="images/video.webp" alt="Play the video: Idea to production, with the screens of Backstage, Kargo and Argo CD"></a><br><b><a href="https://youtu.be/ASg3DiRJKv8">Watch the real platform</a></b> (12 minutes, with captions)<br>One new service, from a form in Backstage to production, until it is retired.</td>
+    <td width="50%" valign="top"><a href="https://atkaridarshan-org.github.io/platform-world/"><img src="images/platform-world.webp" alt="A 3D office at night: five desks, for Developers, Build, Security, Release and Operations, around a cluster with dev, staging and prod"></a><br><b><a href="https://atkaridarshan-org.github.io/platform-world/">Try it in 3D</a></b> (in the browser, with simulated data)<br>Ship a change, release it, break it, or try to skip the pipeline. <a href="https://github.com/atkaridarshan-org/platform-world">Code</a></td>
+  </tr>
+</table>
+
 ## A look inside
 
 <table>
   <tr>
-    <td width="50%" valign="top"><img src="images/backstage.webp" alt="Backstage page of bookstore-backend: recent CI runs, owner and description, and links to metrics, logs and the delivery pipeline"><br><b>Backstage</b> is where a team starts: every service in one place.</td>
+    <td width="50%" valign="top"><img src="images/argocd.webp" alt="Argo CD overview: one tile per application with its version, all healthy and synced"><br><b>Argo CD</b> keeps the cluster equal to Git.</td>
     <td width="50%" valign="top"><img src="https://raw.githubusercontent.com/atkaridarshan-org/.github/main/docs/images/kargo/pipeline.jpg" alt="Kargo pipeline of Bookstore: charts and builds feed dev, dev's charts and the releases feed staging, and staging feeds prod"><br><b>Kargo</b> moves versions from dev to staging to prod.</td>
   </tr>
   <tr>
-    <td width="50%" valign="top"><img src="images/argocd.webp" alt="Argo CD overview: one tile per application with its version, all healthy and synced"><br><b>Argo CD</b> keeps the cluster equal to Git.</td>
     <td width="50%" valign="top"><img src="images/grafana.webp" alt="Grafana dashboard of the Bookstore backend in prod: ready pods, requests, failed requests, error logs, response time, CPU and memory"><br><b>Grafana</b> shows traffic, load and logs.</td>
+    <td width="50%" valign="top"><img src="images/backstage.webp" alt="Backstage page of bookstore-backend: recent CI runs, owner and description, and links to metrics, logs and the delivery pipeline"><br><b>Backstage</b> lists every service with its owner, builds and docs.</td>
   </tr>
 </table>
 
@@ -75,36 +83,9 @@ In project namespaces, Kyverno refuses any image from the platform's registry th
 
 Project repositories are named `<project>-<component>`. `platform-team` sets up a new project once; its services then come from the golden-path templates in `software-templates`.
 
-## The shared platform
-
-Owned by `platform-team` and used by every project.
-
-| Repository | Holds | Status |
-|---|---|---|
-| [ci-workflows](https://github.com/atkaridarshan-org/ci-workflows) | Reusable build, scan, SBOM and signing workflows | [![Lint](https://img.shields.io/github/actions/workflow/status/atkaridarshan-org/ci-workflows/lint.yml?branch=main&label=lint)](https://github.com/atkaridarshan-org/ci-workflows/actions/workflows/lint.yml) [![Latest release](https://img.shields.io/github/v/release/atkaridarshan-org/ci-workflows)](https://github.com/atkaridarshan-org/ci-workflows/releases/latest) |
-| [helm-charts](https://github.com/atkaridarshan-org/helm-charts) | The chart every service is deployed with, released as a Git tag and as an OCI package | [![CI](https://img.shields.io/github/actions/workflow/status/atkaridarshan-org/helm-charts/charts.yml?branch=main&label=CI)](https://github.com/atkaridarshan-org/helm-charts/actions/workflows/charts.yml) [![Latest release](https://img.shields.io/github/v/release/atkaridarshan-org/helm-charts)](https://github.com/atkaridarshan-org/helm-charts/releases/latest) |
-| [terraform-aws-platform](https://github.com/atkaridarshan-org/terraform-aws-platform) | Terraform modules for the platform on AWS, with an example to copy | [![CI](https://img.shields.io/github/actions/workflow/status/atkaridarshan-org/terraform-aws-platform/ci.yml?branch=main&label=CI)](https://github.com/atkaridarshan-org/terraform-aws-platform/actions/workflows/ci.yml) [![Latest release](https://img.shields.io/github/v/release/atkaridarshan-org/terraform-aws-platform)](https://github.com/atkaridarshan-org/terraform-aws-platform/releases/latest) |
-| [backstage](https://github.com/atkaridarshan-org/backstage) | The developer portal: every service with its owner, docs, CI runs, Argo CD status and pods | [![CI](https://img.shields.io/github/actions/workflow/status/atkaridarshan-org/backstage/ci.yml?branch=main&label=CI)](https://github.com/atkaridarshan-org/backstage/actions/workflows/ci.yml) [![Latest release](https://img.shields.io/github/v/release/atkaridarshan-org/backstage)](https://github.com/atkaridarshan-org/backstage/releases/latest) |
-| [software-templates](https://github.com/atkaridarshan-org/software-templates) | Golden-path templates to create, extend and retire services | |
-| [.github](https://github.com/atkaridarshan-org/.github) | This page and platform-wide decision records | |
-| [platform-gitops-template](https://github.com/atkaridarshan-org/platform-gitops-template) | A GitOps repo to copy, for running such a platform on your own clusters | [![Latest release](https://img.shields.io/github/v/release/atkaridarshan-org/platform-gitops-template)](https://github.com/atkaridarshan-org/platform-gitops-template/releases/latest) |
-| platform-gitops (private) | What runs in this platform's cluster: Argo CD, Kargo and add-ons | |
-| infra-live (private) | This platform's own AWS setup, built from those modules | |
-
-## Teams and ownership
-
-| Team | Owns |
-|---|---|
-| `platform-team` | Shared CI, the chart, the Terraform modules, GitOps, infrastructure and the portal |
-| `<project>-team`, for example `bookstore-team` | The project's repositories and its deployment values in `platform-gitops` |
-
-The GitHub teams are the single source of truth for ownership. CODEOWNERS and ownership in Backstage use them directly, and each project has its own Argo CD project and namespaces, named after it. See [ADR 0002](https://github.com/atkaridarshan-org/.github/blob/main/docs/adr/0002-repository-topology-and-ownership.md).
-
 ## Documentation
 
-- New here? Read [Start here](https://github.com/atkaridarshan-org/.github/blob/main/docs/start-here.md).
-- How to propose a change, name it and release it: [CONTRIBUTING.md](https://github.com/atkaridarshan-org/.github/blob/main/CONTRIBUTING.md).
-- Organization settings, and adding or removing people: [docs/organization.md](https://github.com/atkaridarshan-org/.github/blob/main/docs/organization.md).
-- How services write logs: [docs/logging.md](https://github.com/atkaridarshan-org/.github/blob/main/docs/logging.md).
-- Platform-wide decisions are in [docs/adr](https://github.com/atkaridarshan-org/.github/tree/main/docs/adr). Decisions that affect one repo are in that repo's `docs/adr/`.
-- Each repo's README explains what it holds, why it is built that way and how to use it.
+- [Who owns what](https://github.com/atkaridarshan-org/.github/blob/main/docs/adr/0002-repository-topology-and-ownership.md): repositories, teams and CODEOWNERS
+- [Logging](https://github.com/atkaridarshan-org/.github/blob/main/docs/logging.md): how services write logs
+- [Organization](https://github.com/atkaridarshan-org/.github/blob/main/docs/organization.md): settings, teams, and adding or removing people
+- [Alert runbooks](https://github.com/atkaridarshan-org/platform-gitops-template/blob/main/docs/alert-runbooks.md) and [restoring a database](https://github.com/atkaridarshan-org/platform-gitops-template/blob/main/docs/restore-database.md)
