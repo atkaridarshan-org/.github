@@ -22,6 +22,15 @@ Each project owns its repositories. The platform team provides what every projec
   </tr>
 </table>
 
+## Architecture
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/architecture-dark.svg">
+  <img src="images/architecture-light.svg" alt="A merge or a version tag in a service repo starts the shared CI, which builds, scans and signs the image and stores it in Amazon ECR. Kargo writes the new version to the GitOps repo, for prod through a pull request. Argo CD deploys it to one EKS cluster, where Kyverno checks the signature before it runs in dev, staging or prod." width="100%">
+</picture>
+
+All environments share [one EKS cluster](https://github.com/atkaridarshan-org/.github/blob/main/docs/adr/0003-one-eks-cluster.md), each in its own namespace. [Open the diagram in full size](https://github.com/atkaridarshan-org/.github/blob/main/profile/images/architecture.png).
+
 ## How a change reaches production
 
 <picture>
